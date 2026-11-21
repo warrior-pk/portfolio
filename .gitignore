@@ -10,3 +10,6 @@ next-env.d.ts
 .DS_Store
 # local opencode plugin config (skills live tracked under .agents/skills/)
 .opencode/
+
+# Understand-Anything knowledge graph
+.ua/
