@@ -1,32 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { SECTIONS, VERSION } from "@/lib/site";
-
-function useActiveSection() {
-  const [active, setActive] = useState(SECTIONS[0]);
-  useEffect(() => {
-    // Center-band probe, same as SectionDots: layout offsets drift under
-    // pinning, but the section crossing viewport center is always truth.
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const found = SECTIONS.find((s) => s.id === entry.target.id);
-            if (found) setActive(found);
-          }
-        }
-      },
-      { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
-    );
-    for (const section of SECTIONS) {
-      const el = document.getElementById(section.id);
-      if (el) observer.observe(el);
-    }
-    return () => observer.disconnect();
-  }, []);
-  return active;
-}
+import { VERSION } from "@/lib/site";
+import { useActiveSection } from "@/components/SectionActivity";
 
 /**
  * TUI chrome: slim persistent status bar owning the version string and

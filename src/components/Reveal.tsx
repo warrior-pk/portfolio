@@ -2,13 +2,15 @@
 
 import { motion } from "motion/react";
 import { useMotionGate } from "@/lib/motion-gate";
+import { useSectionMotion } from "@/lib/section-motion";
 import { useOnceVisible } from "@/lib/use-once-visible";
 import { MOTION_EASE } from "@/lib/motion-tokens";
 
 /**
  * Reveal: the single scroll-entrance primitive. Plain fade-up (≤300ms),
  * once per mount, final state rendered immediately under reduced-motion.
- * `disabled` opts out inside pinned stages, where the scrub owns entrances.
+ * Inside a pinned SiteSection the section context disables it, because the
+ * scrub owns entrances; `disabled` remains an explicit opt-out.
  */
 export function Reveal({
   children,
@@ -22,9 +24,11 @@ export function Reveal({
   disabled?: boolean;
 }) {
   const { motionOK } = useMotionGate();
+  const { revealDisabled } = useSectionMotion();
   const { ref, visible } = useOnceVisible<HTMLDivElement>();
+  const off = disabled || revealDisabled;
 
-  if (!motionOK || disabled) {
+  if (!motionOK || off) {
     return <div className={className}>{children}</div>;
   }
 

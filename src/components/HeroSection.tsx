@@ -3,8 +3,9 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import gsap from "gsap";
-import { heroScrub } from "@/lib/scrub";
-import { PinnedSection, type StageTimelineBuilder } from "./PinnedSection";
+import { CHROME_OFFSET_PX, heroScrub } from "@/lib/scrub";
+import { SiteSection } from "./SiteSection";
+import type { StageTimelineBuilder } from "./PinnedSection";
 
 const HeroBlob = dynamic(
   () => import("./HeroBlob").then((m) => m.HeroBlob),
@@ -65,47 +66,45 @@ const buildHeroTimeline: StageTimelineBuilder = (tl, stage) => {
 export function HeroSection() {
   const blobReady = useAfterPaint();
   return (
-    <PinnedSection
+    <SiteSection
+      id="hero"
+      numeral={false}
+      padding="bare"
+      shellClassName="relative overflow-hidden border-b border-(--color-hairline)"
       onScrub={(progress) => {
         heroScrub.value = progress;
       }}
       buildTimeline={buildHeroTimeline}
-      revealFrom={{ start: "top 88px", lead: () => 0 }}
+      revealFrom={{ start: `top ${CHROME_OFFSET_PX}px`, lead: () => 0 }}
     >
-      <section
-        id="hero"
-        aria-labelledby="hero-heading"
-        className="relative overflow-hidden border-b border-(--color-hairline)"
-      >
-        <div aria-hidden data-hero-grid className="blueprint-grid absolute inset-0" />
-        {blobReady ? <HeroBlob /> : null}
+      <div aria-hidden data-hero-grid className="blueprint-grid absolute inset-0" />
+      {blobReady ? <HeroBlob /> : null}
 
-        <div className="relative z-10 flex min-h-[calc(100svh-6rem)] flex-col justify-end px-6 pt-14 pb-10 md:px-12 md:pb-14">
-          <div aria-hidden className="mb-auto pt-2" />
+      <div className="relative z-10 flex min-h-[calc(100svh-6rem)] flex-col justify-end px-6 pt-14 pb-10 md:px-12 md:pb-14">
+        <div aria-hidden className="mb-auto pt-2" />
 
-          <h1
-            id="hero-heading"
-            data-hero-heading
-            className="font-display mt-10 text-[clamp(4.5rem,min(17.5vw,28svh),16rem)] leading-[0.84] font-semibold tracking-[-0.03em]"
-          >
-            {/* Crawler + screen-reader identity: the visual lines are brand
-                type, so the h1 carries the name and role as hidden text. */}
-            <span className="sr-only">
-              Piyush Kumar — full-stack software developer:{" "}
-            </span>
-            {LINES.map((line, i) => (
-              <span key={line.text} aria-hidden className="block overflow-hidden pb-[0.06em]">
-                <span
-                  className={`hero-rise block ${line.className}`}
-                  style={{ animationDelay: `${0.1 + i * 0.09}s` }}
-                >
-                  {line.text}
-                </span>
+        <h1
+          id="hero-heading"
+          data-hero-heading
+          className="font-display mt-10 text-[clamp(4.5rem,min(17.5vw,28svh),16rem)] leading-[0.84] font-semibold tracking-[-0.03em]"
+        >
+          {/* Crawler + screen-reader identity: the visual lines are brand
+              type, so the h1 carries the name and role as hidden text. */}
+          <span className="sr-only">
+            Piyush Kumar — full-stack software developer:{" "}
+          </span>
+          {LINES.map((line, i) => (
+            <span key={line.text} aria-hidden className="block overflow-hidden pb-[0.06em]">
+              <span
+                className={`hero-rise block ${line.className}`}
+                style={{ animationDelay: `${0.1 + i * 0.09}s` }}
+              >
+                {line.text}
               </span>
-            ))}
-          </h1>
-        </div>
-      </section>
-    </PinnedSection>
+            </span>
+          ))}
+        </h1>
+      </div>
+    </SiteSection>
   );
 }

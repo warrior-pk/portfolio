@@ -4,7 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useMotionGate } from "@/lib/motion-gate";
-import { travelFor } from "@/lib/scrub";
+import { CHROME_OFFSET_PX, travelFor } from "@/lib/scrub";
 
 export type StageTimelineBuilder = (
   tl: gsap.core.Timeline,
@@ -29,7 +29,7 @@ export interface RevealRange {
 const APPROACH_REVEAL: RevealRange = {
   start: "top 90%",
   lead: (travel: number) =>
-    Math.max(0, window.innerHeight * 0.9 - 88) + travel * 0.3,
+    Math.max(0, window.innerHeight * 0.9 - CHROME_OFFSET_PX) + travel * 0.3,
 };
 
 interface PinnedSectionProps {
@@ -75,7 +75,7 @@ export function PinnedSection({
     const ctx = gsap.context(() => {
       ScrollTrigger.create({
         trigger: stage,
-        start: "top 88px",
+        start: `top ${CHROME_OFFSET_PX}px`,
         end: () => `+=${travel()}`,
         pin: true,
         anticipatePin: 1,

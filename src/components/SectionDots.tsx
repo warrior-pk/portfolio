@@ -5,17 +5,17 @@ import { SECTIONS } from "@/lib/site";
 import { useMotionGate } from "@/lib/motion-gate";
 import { goToSection } from "@/lib/scroll";
 import { progressFor } from "@/lib/scrub";
+import { useActiveSection } from "@/components/SectionActivity";
 
 /**
  * SectionDots: side-dot plus progress chrome marking the active
  * full-screen SiteSection. Pointer-FX gate only — hidden for touch and
- * reduced-motion, where the route is a normal stacked flow.
- * Active state follows the section crossing viewport center, which holds
- * for pinned stages and the unpinned contact finale alike.
+ * reduced-motion, where the route is a normal stacked flow. Active state
+ * comes from the shared section observer; progress is route scroll.
  */
 export function SectionDots() {
   const { motionOK, pointerFX } = useMotionGate();
-  const [active, setActive] = useState<string>(SECTIONS[0].id);
+  const active = useActiveSection();
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -32,23 +32,9 @@ export function SectionDots() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        }
-      },
-      { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
-    );
-    for (const section of SECTIONS) {
-      const el = document.getElementById(section.id);
-      if (el) observer.observe(el);
-    }
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
-      observer.disconnect();
     };
   }, [pointerFX]);
 
@@ -92,7 +78,7 @@ export function SectionDots() {
         className="fixed top-1/2 right-3 z-40 flex -translate-y-1/2 flex-col gap-3 md:right-5"
       >
         {SECTIONS.map((section, i) => {
-          const current = active === section.id;
+          const current = active.id === section.id;
           return (
             <button
               key={section.id}

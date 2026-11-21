@@ -1,12 +1,12 @@
 /** Site-wide content contracts. Glossary terms in identifiers where natural. */
 
-export interface SiteSection {
+export interface SiteSectionMeta {
   index: string;
   id: "hero" | "about" | "skills" | "projects" | "contact";
   label: string;
 }
 
-export const SECTIONS: SiteSection[] = [
+export const SECTIONS: SiteSectionMeta[] = [
   { index: "01", id: "hero", label: "hero" },
   { index: "02", id: "about", label: "about" },
   { index: "03", id: "skills", label: "skills" },
@@ -15,7 +15,7 @@ export const SECTIONS: SiteSection[] = [
 ];
 
 /** Site version shown in the status bar. */
-export const VERSION = "v0.9";
+export const VERSION = "v0.10";
 
 export type Mastery = "mastered" | "learning";
 

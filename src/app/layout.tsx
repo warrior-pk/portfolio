@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Space_Grotesk, Geist } from "next/font/google";
 import "./globals.css";
 import "./ledger.css";
+import { SectionActivityProvider } from "@/components/SectionActivity";
 import { LenisProvider } from "@/components/LenisProvider";
 import { CursorSpotlight } from "@/components/CursorSpotlight";
 import { SectionDots } from "@/components/SectionDots";
@@ -405,11 +406,13 @@ export default function RootLayout({
           skip to content
         </a>
         <LenisProvider>
-          <CursorSpotlight />
-          <SectionDots />
-          <main className="mx-auto max-w-6xl pb-16">{children}</main>
-          <StatusBar />
-          <PreloaderDismiss />
+          <SectionActivityProvider>
+            <CursorSpotlight />
+            <SectionDots />
+            <main className="mx-auto max-w-6xl pb-16">{children}</main>
+            <StatusBar />
+            <PreloaderDismiss />
+          </SectionActivityProvider>
         </LenisProvider>
       </body>
     </html>

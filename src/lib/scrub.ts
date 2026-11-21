@@ -20,6 +20,12 @@ export function travelFor(
   return Math.max(holdRatio * vh, contentH - vh + holdRatio * vh);
 }
 
+/**
+ * Sticky masthead height. Pin starts and anchor landings must agree with
+ * `scroll-margin-top` in globals.css; keep the two in step.
+ */
+export const CHROME_OFFSET_PX = 88;
+
 /** Overall route progress (0..1) from scroll position. */
 export function progressFor(scrollY: number, docH: number, vh: number): number {
   const room = docH - vh;

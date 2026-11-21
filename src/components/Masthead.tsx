@@ -1,15 +1,15 @@
 "use client";
 
+import { SECTIONS } from "@/lib/site";
 import { useMotionGate } from "@/lib/motion-gate";
 import { goToSection } from "@/lib/scroll";
 
-const NAV = ["hero", "about", "skills", "projects", "contact"];
-
 /**
  * 00 Masthead: sticky route chrome, independent of every SiteSection so
- * pinned scenes can never trap it. Anchor identities are unchanged; clicks
- * route through the scroll bus (layout-stable targets under pinning) with
- * plain-anchor hrefs as the no-JS fallback.
+ * pinned scenes can never trap it. The section registry drives the links,
+ * so labels and indices cannot drift from SECTIONS. Clicks route through
+ * the scroll bus (layout-stable targets under pinning) with plain-anchor
+ * hrefs as the no-JS fallback.
  */
 export function Masthead() {
   const { motionOK } = useMotionGate();
@@ -24,20 +24,20 @@ export function Masthead() {
           aria-label="sections"
           className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs text-(--color-faint)"
         >
-          {NAV.map((item, i) => (
+          {SECTIONS.map((section) => (
             <a
-              key={item}
-              href={`#${item}`}
+              key={section.id}
+              href={`#${section.id}`}
               onClick={(e) => {
                 e.preventDefault();
-                goToSection(item, motionOK);
+                goToSection(section.id, motionOK);
               }}
               className="inline-block py-1 -my-1 transition-colors duration-200 hover:text-(--color-brass)"
             >
               <span aria-hidden className="mr-1 text-(--color-faint)/75">
-                0{i + 1}
+                {section.index}
               </span>
-              {item}
+              {section.label}
             </a>
           ))}
         </nav>
