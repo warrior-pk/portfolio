@@ -8,7 +8,8 @@ out/
 next-env.d.ts
 # misc
 .DS_Store
-# local opencode plugin config (skills live tracked under .agents/skills/)
+# local opencode plugin config (skills stay local, untracked)
+.agents/skills/
 .opencode/
 
 # Understand-Anything knowledge graph
